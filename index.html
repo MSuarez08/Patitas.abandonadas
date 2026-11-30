@@ -56,6 +56,7 @@
   .lc-txt small{color:var(--muted);font-size:14px;margin-top:2px}
   .lc-go{font-weight:900;font-size:22px;color:var(--red)}
   .bar-dog{cursor:pointer}
+  .updated{margin:0;font-size:13px;color:var(--muted)}
   .banks{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px;font-size:14px}
   .banks summary{cursor:pointer;font-weight:800;color:var(--red-dark)}
   .bank{margin-top:12px}
@@ -135,12 +136,14 @@ const CONFIG = {
   meta: 500,           // € objetivo de la colecta
   cambio: 3.87,        // soles por 1 € (5 nov 2026, aprox.)
   cierre: "2026-12-24",
+  actualizado: "30 de noviembre",
   envio: "20 de diciembre", // fecha en que Manu envía lo juntado por Bizum
   bizum: "672 900 022",           // número de Bizum de Manu, p. ej. "600 000 000"
   mostrarNombres: false,
   // Cada donación es una fila. moneda: "EUR" o "PEN". quien: "" = anónimo
   donaciones: [
     { quien: "Manu", monto: 25, moneda: "EUR", via: "Bizum" },
+    { quien: "", monto: 5, moneda: "EUR", via: "" },
     // { quien: "Tía Rosa", monto: 20, moneda: "EUR", via: "Bizum" },
     // { quien: "",         monto: 50, moneda: "PEN", via: "Yape" },
   ],
@@ -166,6 +169,7 @@ const CONFIG = {
       <span class="chip">En soles: <b id="inPen">S/ 0</b></span>
     </div>
     <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+    <p class="updated" id="updated"></p>
     <div class="stats">
       <div class="stat"><div class="n" id="pct">0%</div><div class="l">de la meta</div></div>
       <div class="stat"><div class="n" id="donors">0</div><div class="l">donaciones</div></div>
@@ -383,6 +387,7 @@ const CONFIG = {
   document.getElementById("donors").textContent = D.length;
   const left = Math.ceil((new Date(CONFIG.cierre + "T23:59:59") - new Date()) / 864e5);
   document.getElementById("days").textContent = left > 0 ? left : "¡Ya!";
+  document.getElementById("updated").textContent = "Actualizado el " + CONFIG.actualizado;
 
   const barDog = document.createElement("div");
   barDog.className = "bar-dog";
